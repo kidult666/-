@@ -1,0 +1,14 @@
+{
+  "config_hash": "11242f23c2c99d45784234d840f2f05473b2bf9f05e9a018ce5da1335414ad1c",
+  "steps": 10,
+  "examples": 320,
+  "elapsed_seconds": 1.764877200126648,
+  "median_step_seconds": 0.17551189940422773,
+  "peak_allocated_bytes": 3541508096,
+  "peak_reserved_bytes": 3846176768,
+  "parameters": 110072832,
+  "trainable_parameters": 110072832,
+  "amp_skipped_steps": 2,
+  "final_loss": 0.0018749312730506063,
+  "completed": true
+}

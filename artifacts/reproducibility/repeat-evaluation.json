@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "model": "promptbert-s42 final checkpoint",
+  "tasks": 7,
+  "max_correlation_difference": 0.0,
+  "identical_predictions_sha256": "7439a1a97365884b6a51260513a9c33bd088b7f2d1cd1c217a0840a67248dbd2",
+  "tolerance": 1e-06,
+  "note": "Full reevaluation, not just repeated first batch; no model/setting selection"
+}

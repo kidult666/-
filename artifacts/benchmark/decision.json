@@ -1,0 +1,52 @@
+{
+  "n": 100000,
+  "batch": 32,
+  "multi_seed": true,
+  "estimated_training_seconds": 6674.842501524836,
+  "safety_factor": 1.5,
+  "budget_seconds": 57600,
+  "benchmarks": {
+    "simcse": {
+      "config_hash": "095e8f5f6aa26885bfb89f8805978a4c19fdf8718ffea9ec602896a20cc0e578",
+      "steps": 10,
+      "examples": 320,
+      "elapsed_seconds": 1.9511607000604272,
+      "median_step_seconds": 0.16579470038414001,
+      "peak_allocated_bytes": 3319028736,
+      "peak_reserved_bytes": 3638558720,
+      "parameters": 109482240,
+      "trainable_parameters": 109482240,
+      "amp_skipped_steps": 3,
+      "final_loss": 0.002245273208245635,
+      "completed": true
+    },
+    "promptbert": {
+      "config_hash": "438693938a432b885043bd2de5254bab65c2719e1bfc6ec5677cc4854d877b12",
+      "steps": 10,
+      "examples": 320,
+      "elapsed_seconds": 2.608504300005734,
+      "median_step_seconds": 0.2503567999228835,
+      "peak_allocated_bytes": 4060302848,
+      "peak_reserved_bytes": 4339007488,
+      "parameters": 110072832,
+      "trainable_parameters": 110072832,
+      "amp_skipped_steps": 1,
+      "final_loss": 0.0005717859021387994,
+      "completed": true
+    },
+    "prompt_no_delta": {
+      "config_hash": "11242f23c2c99d45784234d840f2f05473b2bf9f05e9a018ce5da1335414ad1c",
+      "steps": 10,
+      "examples": 320,
+      "elapsed_seconds": 1.764877200126648,
+      "median_step_seconds": 0.17551189940422773,
+      "peak_allocated_bytes": 3541508096,
+      "peak_reserved_bytes": 3846176768,
+      "parameters": 110072832,
+      "trainable_parameters": 110072832,
+      "amp_skipped_steps": 2,
+      "final_loss": 0.0018749312730506063,
+      "completed": true
+    }
+  }
+}

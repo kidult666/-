@@ -1,0 +1,16 @@
+# Local Python environments and caches
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+
+# Downloaded model files and trained checkpoints
+/models/
+/artifacts/runs/*/checkpoint/
+*.safetensors
+
+# Third-party snapshots and evaluation sentences kept local
+/artifacts/sources/acl.html
+/artifacts/results/*/predictions.jsonl
+/artifacts/analysis/summary.json

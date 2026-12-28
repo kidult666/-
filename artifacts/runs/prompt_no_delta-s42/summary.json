@@ -1,0 +1,15 @@
+{
+  "config_hash": "6feae57276112542ca37afaad533275e501ae70bccd7a8cba00724a6820f50ac",
+  "steps": 3125,
+  "examples": 100000,
+  "elapsed_seconds": 555.0975311007351,
+  "median_step_seconds": 0.17882150039076805,
+  "peak_allocated_bytes": 3541508096,
+  "peak_reserved_bytes": 3846176768,
+  "parameters": 110072832,
+  "trainable_parameters": 110072832,
+  "amp_skipped_steps": 2,
+  "final_loss": 3.888718492817134e-05,
+  "completed": true,
+  "checkpoint_sha256": "14d24c601469b4034150a03d7e03a64fad0428aca91164834d1acd7550b55c95"
+}

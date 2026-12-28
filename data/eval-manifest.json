@@ -1,0 +1,13 @@
+{
+  "STS12": 3108,
+  "STS13": 1500,
+  "STS14": 3750,
+  "STS15": 3000,
+  "STS16": 1186,
+  "STSBenchmark_train": 5749,
+  "STSBenchmark_dev": 1500,
+  "STSBenchmark_test": 1379,
+  "SICKRelatedness_train": 4500,
+  "SICKRelatedness_dev": 500,
+  "SICKRelatedness_test": 4927
+}

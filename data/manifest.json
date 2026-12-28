@@ -1,0 +1,12 @@
+{
+  "raw_lines": 1000000,
+  "unique_nonempty": 973992,
+  "empty": 0,
+  "duplicates": 26008,
+  "sampling_seed": 42,
+  "algorithm": "numpy.default_rng(42).permutation; prefix subsets; zero-based original line indices",
+  "selected": 100000,
+  "raw_sha256": "7b1825863a99aa76479b0456f7c210539dfaeeb69598b41fb4de4f524dd5a706",
+  "subset_sha256": "c10e7bd950f1caf996ba085aa21d75f604339c832eba6b6b3c1a5e3cd5576080",
+  "indices_sha256": "c9095a39888bd4aa05209127e9722b8b3b0ace317ca0fa20641203b87b2d77e2"
+}

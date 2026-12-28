@@ -1,0 +1,360 @@
+{
+  "method": "promptbert",
+  "seed": 42,
+  "tasks": {
+    "STS12": {
+      "spearman": 69.91671589785594,
+      "pearson": 78.10939108370492,
+      "n": 3108,
+      "subtasks": {
+        "MSRpar": {
+          "spearman": 61.8350440897509,
+          "pearson": 61.53046617832531,
+          "n": 750
+        },
+        "MSRvid": {
+          "spearman": 88.43258327201617,
+          "pearson": 88.29244868970886,
+          "n": 750
+        },
+        "SMTeuroparl": {
+          "spearman": 61.36789700173843,
+          "pearson": 48.62898494570893,
+          "n": 459
+        },
+        "surprise.OnWN": {
+          "spearman": 71.07508406292365,
+          "pearson": 75.71392825116409,
+          "n": 750
+        },
+        "surprise.SMTnews": {
+          "spearman": 59.5279187909693,
+          "pearson": 68.06589174454162,
+          "n": 399
+        }
+      }
+    },
+    "STS13": {
+      "spearman": 82.98592679633163,
+      "pearson": 82.34357566533677,
+      "n": 1500,
+      "subtasks": {
+        "FNWN": {
+          "spearman": 60.96640506466115,
+          "pearson": 60.55151781148525,
+          "n": 189
+        },
+        "headlines": {
+          "spearman": 80.36030878455162,
+          "pearson": 79.89437877617421,
+          "n": 750
+        },
+        "OnWN": {
+          "spearman": 84.29957532939406,
+          "pearson": 86.03741418483229,
+          "n": 561
+        }
+      }
+    },
+    "STS14": {
+      "spearman": 75.0631239464,
+      "pearson": 78.651167391657,
+      "n": 3750,
+      "subtasks": {
+        "deft-forum": {
+          "spearman": 54.33293059090059,
+          "pearson": 55.500585152034574,
+          "n": 450
+        },
+        "deft-news": {
+          "spearman": 75.06605980734825,
+          "pearson": 78.301259993593,
+          "n": 300
+        },
+        "headlines": {
+          "spearman": 75.6148887108337,
+          "pearson": 77.08252598241974,
+          "n": 750
+        },
+        "images": {
+          "spearman": 84.52091191507098,
+          "pearson": 86.67735339228928,
+          "n": 750
+        },
+        "OnWN": {
+          "spearman": 86.83102654003015,
+          "pearson": 88.85930439884626,
+          "n": 750
+        },
+        "tweet-news": {
+          "spearman": 75.04779866593671,
+          "pearson": 80.00400629271684,
+          "n": 750
+        }
+      }
+    },
+    "STS15": {
+      "spearman": 82.68253974272594,
+      "pearson": 82.07806895863979,
+      "n": 3000,
+      "subtasks": {
+        "answers-forums": {
+          "spearman": 78.13710135147566,
+          "pearson": 77.4472397621034,
+          "n": 375
+        },
+        "answers-students": {
+          "spearman": 74.93727465742478,
+          "pearson": 74.48545259763738,
+          "n": 750
+        },
+        "belief": {
+          "spearman": 82.21166121868009,
+          "pearson": 81.16028709837532,
+          "n": 375
+        },
+        "headlines": {
+          "spearman": 82.14582995766703,
+          "pearson": 81.78117311376148,
+          "n": 750
+        },
+        "images": {
+          "spearman": 87.8772471414487,
+          "pearson": 86.50912365310577,
+          "n": 750
+        }
+      }
+    },
+    "STS16": {
+      "spearman": 79.46347749623823,
+      "pearson": 78.35822263301722,
+      "n": 1186,
+      "subtasks": {
+        "answer-answer": {
+          "spearman": 72.27677144891815,
+          "pearson": 71.99352423600946,
+          "n": 254
+        },
+        "headlines": {
+          "spearman": 81.07297798161429,
+          "pearson": 79.48225045164267,
+          "n": 249
+        },
+        "plagiarism": {
+          "spearman": 84.56925667241988,
+          "pearson": 84.03614283458273,
+          "n": 230
+        },
+        "postediting": {
+          "spearman": 87.43826285253812,
+          "pearson": 86.22621324287536,
+          "n": 244
+        },
+        "question-question": {
+          "spearman": 72.89414875399488,
+          "pearson": 71.69019779605578,
+          "n": 209
+        }
+      }
+    },
+    "STSBenchmark": {
+      "spearman": 80.6040369364873,
+      "pearson": 80.68431158105342,
+      "n": 1379
+    },
+    "SICKRelatedness": {
+      "spearman": 69.1267694199923,
+      "pearson": 77.97273507155973,
+      "n": 4927
+    }
+  },
+  "all_splits": {
+    "STS12": {
+      "spearman": 69.91671589785594,
+      "pearson": 78.10939108370492,
+      "n": 3108,
+      "subtasks": {
+        "MSRpar": {
+          "spearman": 61.8350440897509,
+          "pearson": 61.53046617832531,
+          "n": 750
+        },
+        "MSRvid": {
+          "spearman": 88.43258327201617,
+          "pearson": 88.29244868970886,
+          "n": 750
+        },
+        "SMTeuroparl": {
+          "spearman": 61.36789700173843,
+          "pearson": 48.62898494570893,
+          "n": 459
+        },
+        "surprise.OnWN": {
+          "spearman": 71.07508406292365,
+          "pearson": 75.71392825116409,
+          "n": 750
+        },
+        "surprise.SMTnews": {
+          "spearman": 59.5279187909693,
+          "pearson": 68.06589174454162,
+          "n": 399
+        }
+      }
+    },
+    "STS13": {
+      "spearman": 82.98592679633163,
+      "pearson": 82.34357566533677,
+      "n": 1500,
+      "subtasks": {
+        "FNWN": {
+          "spearman": 60.96640506466115,
+          "pearson": 60.55151781148525,
+          "n": 189
+        },
+        "headlines": {
+          "spearman": 80.36030878455162,
+          "pearson": 79.89437877617421,
+          "n": 750
+        },
+        "OnWN": {
+          "spearman": 84.29957532939406,
+          "pearson": 86.03741418483229,
+          "n": 561
+        }
+      }
+    },
+    "STS14": {
+      "spearman": 75.0631239464,
+      "pearson": 78.651167391657,
+      "n": 3750,
+      "subtasks": {
+        "deft-forum": {
+          "spearman": 54.33293059090059,
+          "pearson": 55.500585152034574,
+          "n": 450
+        },
+        "deft-news": {
+          "spearman": 75.06605980734825,
+          "pearson": 78.301259993593,
+          "n": 300
+        },
+        "headlines": {
+          "spearman": 75.6148887108337,
+          "pearson": 77.08252598241974,
+          "n": 750
+        },
+        "images": {
+          "spearman": 84.52091191507098,
+          "pearson": 86.67735339228928,
+          "n": 750
+        },
+        "OnWN": {
+          "spearman": 86.83102654003015,
+          "pearson": 88.85930439884626,
+          "n": 750
+        },
+        "tweet-news": {
+          "spearman": 75.04779866593671,
+          "pearson": 80.00400629271684,
+          "n": 750
+        }
+      }
+    },
+    "STS15": {
+      "spearman": 82.68253974272594,
+      "pearson": 82.07806895863979,
+      "n": 3000,
+      "subtasks": {
+        "answers-forums": {
+          "spearman": 78.13710135147566,
+          "pearson": 77.4472397621034,
+          "n": 375
+        },
+        "answers-students": {
+          "spearman": 74.93727465742478,
+          "pearson": 74.48545259763738,
+          "n": 750
+        },
+        "belief": {
+          "spearman": 82.21166121868009,
+          "pearson": 81.16028709837532,
+          "n": 375
+        },
+        "headlines": {
+          "spearman": 82.14582995766703,
+          "pearson": 81.78117311376148,
+          "n": 750
+        },
+        "images": {
+          "spearman": 87.8772471414487,
+          "pearson": 86.50912365310577,
+          "n": 750
+        }
+      }
+    },
+    "STS16": {
+      "spearman": 79.46347749623823,
+      "pearson": 78.35822263301722,
+      "n": 1186,
+      "subtasks": {
+        "answer-answer": {
+          "spearman": 72.27677144891815,
+          "pearson": 71.99352423600946,
+          "n": 254
+        },
+        "headlines": {
+          "spearman": 81.07297798161429,
+          "pearson": 79.48225045164267,
+          "n": 249
+        },
+        "plagiarism": {
+          "spearman": 84.56925667241988,
+          "pearson": 84.03614283458273,
+          "n": 230
+        },
+        "postediting": {
+          "spearman": 87.43826285253812,
+          "pearson": 86.22621324287536,
+          "n": 244
+        },
+        "question-question": {
+          "spearman": 72.89414875399488,
+          "pearson": 71.69019779605578,
+          "n": 209
+        }
+      }
+    },
+    "STSBenchmark_dev": {
+      "spearman": 83.98733660824422,
+      "pearson": 83.81183844192797,
+      "n": 1500
+    },
+    "STSBenchmark_test": {
+      "spearman": 80.6040369364873,
+      "pearson": 80.68431158105342,
+      "n": 1379
+    },
+    "SICKRelatedness_dev": {
+      "spearman": 71.83137676052336,
+      "pearson": 78.07602155189146,
+      "n": 500
+    },
+    "SICKRelatedness_test": {
+      "spearman": 69.1267694199923,
+      "pearson": 77.97273507155973,
+      "n": 4927
+    }
+  },
+  "average_spearman": 77.12037003371877,
+  "protocol": "SentEval labelled STS, STS12-16 concatenated all Spearman; STS-B/SICK test; 7-task macro mean (unrounded)",
+  "max_total_tokens": 64,
+  "content_limit": 54,
+  "eval_precision": "FP32",
+  "eval_batch": 64,
+  "elapsed_seconds": 89.67408870067447,
+  "embedding_seconds": 86.54516780003905,
+  "unique_sentences": 26973,
+  "repeat_max_absolute_error": 0.0,
+  "predictions_sha256": "7439a1a97365884b6a51260513a9c33bd088b7f2d1cd1c217a0840a67248dbd2",
+  "training_config_hash": "0f41d2191f8346aa93d3e81fcb5a1383c4d7c6e26e0a87bf089d0e87a80f5a28"
+}

@@ -1,0 +1,45 @@
+{
+  "method": "prompt_no_delta",
+  "seed": 42,
+  "n": 5000,
+  "batch": 32,
+  "epochs": 1,
+  "lr": 3e-05,
+  "temperature": 0.05,
+  "max_seq_length": 64,
+  "content_limit": 54,
+  "order": "fixed sampled order; no epoch reshuffle",
+  "precision": "fp16 autocast + FP32 optimizer",
+  "optimizer": "AdamW",
+  "weight_decay": 0.0,
+  "adam_eps": 1e-08,
+  "adam_betas": [
+    0.9,
+    0.999
+  ],
+  "scheduler": "linear decay; warmup=0",
+  "max_grad_norm": 1.0,
+  "gradient_accumulation": 1,
+  "dropout": 0.1,
+  "templates": [
+    [
+      "This sentence of \"",
+      "\" means [MASK]."
+    ],
+    [
+      "This sentence : \"",
+      "\" means [MASK]."
+    ]
+  ],
+  "delta_grad": true,
+  "evaluation": "raw MASK template1, no denoising/no MLP; SimCSE raw CLS",
+  "model_revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+  "subset_sha256": "c10e7bd950f1caf996ba085aa21d75f604339c832eba6b6b3c1a5e3cd5576080",
+  "code_sha256": "a9a4fdd54be6e7427c7059031052580455c42a6aebe51d6f6406e3efb1fdc723",
+  "official_source_sha256": "9bb3026203b7d23de78061e10630ca843366d9b3194b42b05e49ab28bc2e1c66",
+  "config_hash": "34b51df38de121d4b963a01fb9bd0a345c5532ca116ce32657a1d955da069409",
+  "command": [
+    "scripts/experiment.py",
+    "benchmark"
+  ]
+}

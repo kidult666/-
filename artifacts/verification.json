@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "checks": [
+    "Input shapes, common 54-token content cap, exactly one template MASK; literal special-token sanitization",
+    "Official PromptBERT forward: two differentiable position-shifted delta branches, main branch, [B,B] logits, diagonal CE",
+    "Template suffix position IDs align exactly with corresponding full sentence positions",
+    "Hand-checkable cosine and Spearman/Pearson examples",
+    "Actual pretrained encoder weights match source tensors exactly across methods; same-seed newly initialized MLPs match",
+    "Every downloaded asset matches recorded SHA256",
+    "Fixed subset and original line indices hashes; all labelled split counts",
+    "All models: repeated FP32 evaluation <1e-6; STS12-16 aggregation matches executed upstream SentEval.run <1e-10",
+    "Seven complete runs: common initialization revision/data/order/hyperparameters, one full epoch, final checkpoint hashes and training states"
+  ],
+  "count": 9,
+  "numeric_tolerance": 1e-06,
+  "caveat": "Determinism on same pinned software/hardware; cross-version bitwise identity is not guaranteed. Tiny-model gradient test is not an accuracy experiment."
+}
