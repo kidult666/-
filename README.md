@@ -20,9 +20,6 @@
 
 构建脚本先将连续空白规范为单个空格，去重时保留每句第一次出现的位置；再用 `numpy.random.default_rng(42).permutation` 打乱去重后的句子，取前 100,000 条，并保存其在原始语料中的零起始行号。训练文件是 UTF-8 JSON 字符串数组，不含人工标签。SimCSE、PromptBERT 和去噪消融共享同一子集和样本顺序；各次训练的随机种子不改变抽样结果。未微调的 BERT 基线不使用该子集训练。
 
-- **仓库已提交：**[构建清单](data/manifest.json)记录原始语料、抽样结果和行号索引的 SHA-256；[原始行号索引](data/original-line-indices.npy)可用于追溯抽样结果。原始语料与训练句子文本未提交到 GitHub。
-- **本地生成：**获取语料后运行 `python scritpts/experiment.py prepare`，生成 `data/processed/train-100000.json`、`data/processed/manifest.json` 和 `data/processed/original-line-indices.npy`。若要复现已发布的实验结果，请对照仓库中的构建清单核验哈希。
-- **独立评测：**训练子集不提供相似度标签。评测使用 SentEval 的公开有标签数据：STS12–16、STS-B 和 SICK-R 共七项任务；后两项的最终指标使用测试集。各任务与切分的条数见 [评测清单](data/eval-manifest.json)。
 
 ## 环境与已有证据
 
@@ -58,7 +55,7 @@ python scripts\run_all.py
 1. `bootstrap_sources.py` 获取固定提交的官方前向代码；见 `THIRD_PARTY.md`。PromptBERT 根目录没有明确许可证，不将该仓库直接打包再分发。需要本机 Git 和互联网。
 2. `prepare_assets.py` 下载固定 revision 模型及官方路线的 Wikipedia/SentEval 数据，并保存 URL/字节数/SHA256；原始数据约 200MiB，基础模型约 421MiB。已有模型文件按固定快照复用。
 3. `prepare` 按上文规则重建固定的 10 万句训练子集；重跑训练前请先核对生成的构建清单。
-4. `run_all` 先真实测速，按 PLAN.md 规则选规模并顺序训练/评测。已完成的最终运行会跳过；这是避免重复运行，不是中途断点续训。任何失败会保留日志并将 `progress.json` 标记 failed。
+4. `run_all` 先真实测速，已完成的最终运行会跳过；这是避免重复运行，不是中途断点续训。任何失败会保留日志并将 `progress.json` 标记 failed。
 5. **从头重跑**时先备份并移走 `artifacts/runs/`、`artifacts/results/`、`artifacts/benchmark/`，不要覆盖课程原始证据。重跑前请预留约 15GiB 磁盘，单卡约一天预算。
 
 只重跑一个最终检查点评测：
@@ -86,34 +83,12 @@ python scripts\verify_experiment.py
 
 | 路径 | 内容 |
 |---|---|
-| `PLAN.md` / `ENVIRONMENT.md` | 原始执行计划和用户已有环境 |
-| `THIRD_PARTY.md` | 官方来源、提交、许可和适配边界 |
+| `ENVIRONMENT.md` | 原始执行计划和用户已有环境 |
 | `scripts/experiment.py` | 抽样、输入、官方代码适配、测速与训练 |
 | `scripts/evaluate.py` | 统一有标签STS评测与逐句预测 |
 | `scripts/analyze.py` | 表格数字、方差、bootstrap、案例、结构图/曲线 |
 | `scripts/verify_experiment.py` | 梯度、张量、位置、官方聚合、预算及哈希断言 |
-| `scripts/capture_evidence.py` | 实际桌面GUI审阅截图，明确不是直播训练终端 |
-| `scripts/build_report.py` | 原始封面XML复用、Word目录/PDF、实际分页审计 |
-| `scripts/package_delivery.py` | 三目录课程归档、交付清单与文件哈希 |
 | `artifacts/runs/*/` | 配置、逐步日志、最终检查点与完整训练状态 |
 | `artifacts/results/*/` | 每模型七项指标和逐句余弦预测 |
 | `artifacts/analysis/summary.json` | 正式报告数据唯一派生来源 |
-| `artifacts/report/` | DOCX、PDF、Markdown、分页审计、逐页渲染 |
 
-## 报告与归档重建
-
-```bat
-python scripts\build_report.py
-python scripts\package_delivery.py
-```
-
-报告重建需要 Microsoft Word 桌面版 COM 和交互桌面（截图）。没有桌面权限时不得改用绘制“截图”冒充；没有Word导出则必须明确分页/PDF未验收。原始要求DOCX需放工程根目录，归档中已保留副本。
-
-归档目录：`学号待填_姓名待填/`，包含 `1、应用程序/`、`2、复现的论文文件/`、`3、课程设计报告电子档案/`。原始数据因许可未全部确认不随包再分发；模型及必要许可证、最终检查点、结果、日志与索引/哈希附带。完整预测含公开评测句子，只供本地课程核查，公开前须复查许可与隐私。归档不包括无明确许可的PromptBERT仓库，按上述脚本获取即可。
-
-## 提交前必须本人完成
-
-- 填写封面：学院、专业、年级班别、学号、姓名、任课老师；重命名归档目录。
-- 依据真实课程清单核对知识模块编号，不能照猜测填编号。
-- 阅读报告及源码，核对每页渲染、原始结果与个人体会，确保能独立解释过程；遵守课程对辅助工具使用的要求。
-- 核对最新截止时间；封面单面打印，其后双面。不代交、不虚构身份或公开仓库链接。
