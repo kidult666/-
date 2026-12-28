@@ -6,6 +6,24 @@
 
 仓库包含实验脚本、文档、训练日志和汇总指标。不包含基础模型、训练检查点、第三方网页快照、逐句预测及含原始评测句子的分析摘要。下文的快速核查需要本地完整归档，仅克隆本仓库不能通过预测文件校验。本仓库的脚本目录实际名为 `scritpts/`（历史拼写）；执行下文命令时请使用实际路径。下文提到的依赖清单和报告构建工具不在此应用程序目录中。
 
+## 自建训练数据集
+
+本项目自行构建的是 **10 万条无标签英文训练句子子集**，不是从零采集或人工标注的新语料。原始数据来自 `princeton-nlp/datasets-for-simcse` 的 `wiki1m_for_simcse.txt`（维基百科英文句子）；来源版本、下载地址和文件校验值见 [资源记录](artifacts/sources/assets.json)。
+
+| 构建阶段 | 结果 |
+|---|---:|
+| 原始句子行 | 1,000,000 |
+| 规范空白后移除的空行 | 0 |
+| 移除的重复句子 | 26,008 |
+| 去重后保留的非空句子 | 973,992 |
+| 最终训练子集 | 100,000 |
+
+构建脚本先将连续空白规范为单个空格，去重时保留每句第一次出现的位置；再用 `numpy.random.default_rng(42).permutation` 打乱去重后的句子，取前 100,000 条，并保存其在原始语料中的零起始行号。训练文件是 UTF-8 JSON 字符串数组，不含人工标签。SimCSE、PromptBERT 和去噪消融共享同一子集和样本顺序；各次训练的随机种子不改变抽样结果。未微调的 BERT 基线不使用该子集训练。
+
+- **仓库已提交：**[构建清单](data/manifest.json)记录原始语料、抽样结果和行号索引的 SHA-256；[原始行号索引](data/original-line-indices.npy)可用于追溯抽样结果。原始语料与训练句子文本未提交到 GitHub。
+- **本地生成：**获取语料后运行 `python scritpts/experiment.py prepare`，生成 `data/processed/train-100000.json`、`data/processed/manifest.json` 和 `data/processed/original-line-indices.npy`。若要复现已发布的实验结果，请对照仓库中的构建清单核验哈希。
+- **独立评测：**训练子集不提供相似度标签。评测使用 SentEval 的公开有标签数据：STS12–16、STS-B 和 SICK-R 共七项任务；后两项的最终指标使用测试集。各任务与切分的条数见 [评测清单](data/eval-manifest.json)。
+
 ## 环境与已有证据
 
 - 使用现成的 `promptbert` Conda 环境；不要在 base 安装。
@@ -39,7 +57,7 @@ python scripts\run_all.py
 
 1. `bootstrap_sources.py` 获取固定提交的官方前向代码；见 `THIRD_PARTY.md`。PromptBERT 根目录没有明确许可证，不将该仓库直接打包再分发。需要本机 Git 和互联网。
 2. `prepare_assets.py` 下载固定 revision 模型及官方路线的 Wikipedia/SentEval 数据，并保存 URL/字节数/SHA256；原始数据约 200MiB，基础模型约 421MiB。已有模型文件按固定快照复用。
-3. `prepare` 规范空白、去重，使用 `numpy.default_rng(42).permutation` 固定排列，保存前 100000 条及原始零起始行号。所有方法使用完全相同顺序，不按训练种子重抽数据。
+3. `prepare` 按上文规则重建固定的 10 万句训练子集；重跑训练前请先核对生成的构建清单。
 4. `run_all` 先真实测速，按 PLAN.md 规则选规模并顺序训练/评测。已完成的最终运行会跳过；这是避免重复运行，不是中途断点续训。任何失败会保留日志并将 `progress.json` 标记 failed。
 5. **从头重跑**时先备份并移走 `artifacts/runs/`、`artifacts/results/`、`artifacts/benchmark/`，不要覆盖课程原始证据。重跑前请预留约 15GiB 磁盘，单卡约一天预算。
 
