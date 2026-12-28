@@ -23,9 +23,6 @@ python scripts\verify_environment.py
 - 安装日志：`artifacts/environment/installation.log`。
 - 最终现场复验日志：`artifacts/environment/final-verification.log`
 - GPU 验证结果：`artifacts/environment/gpu-verification.json`。
-- 依赖与文档验证结果：`artifacts/environment/package-verification.json`。
-- 完成后生成：`environment.yml`、`requirements-lock.txt`。
-
 验证包括 CUDA 矩阵运算及反向传播、离线随机小型 BERT 的 GPU 前向/反向、Spearman 计算、依赖导入和 DOCX 生成。小型随机 BERT 检查不等于预训练模型或论文实现已验证。
 
 
@@ -35,4 +32,3 @@ python scripts\verify_environment.py
 
 首次检查发现 PyArrow 26.0.1 要求 NumPy 2，与固定的 NumPy 1.26.4 不兼容；已固定为 PyArrow 17.0.0，重新导入 Datasets、运行 `pip check` 和 BERT GPU 测试均通过。`error.txt`、`failure.png` 是首次失败的历史记录，不是当前状态。
 
-`environment.yml` 和 `requirements-lock.txt` 是实际版本快照。重建时须先从官方 cu128 索引安装 PyTorch，再安装其余依赖；不要假设默认 PyPI 索引能找到带 `+cu128` 的版本。
